@@ -33,17 +33,12 @@ public class UsersController {
     @PostMapping("/login")
     public ResponseEntity<GlobalResponse> login(@RequestBody UserRegisterRequest request){
         GlobalResponse response = new GlobalResponse();
-        org.springframework.security.core.Authentication auth = userAuthService.login(request);
-        if(auth.isAuthenticated()){
-            response.setMessage("Successfully LoggedIN User");
-            response.setStatus(1);
-            response.setData(request);
-            return new ResponseEntity<>(response, HttpStatus.OK);
-        }
-        response.setMessage("Invaid Credentials");
-        response.setStatus(0);
-        response.setData(null);
-        return new ResponseEntity<>(response,HttpStatus.UNAUTHORIZED);
+        String auth = userAuthService.login(request);
+
+        response.setMessage("Credentials Generated");
+        response.setStatus(1);
+        response.setData(auth);
+        return new ResponseEntity<>(response,HttpStatus.OK);
 
     }
 
