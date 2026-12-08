@@ -58,11 +58,12 @@ public class CorsConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http){
         http
                 .cors(Customizer.withDefaults())
-                .csrf(csrf -> csrf.disable());
+                .csrf(csrf -> csrf.disable())
+                .formLogin(form -> form.disable());
         http.authorizeHttpRequests(request ->
                 request
                         .requestMatchers(org.springframework.http.HttpMethod.OPTIONS, "/**").permitAll()
-                        .requestMatchers("/api/users/login").permitAll()
+                        .requestMatchers("/api/users/login", "/uploads/**").permitAll()
                         .requestMatchers("/api/users/register").permitAll()
                 .anyRequest().authenticated());
        http.httpBasic(Customizer.withDefaults());
